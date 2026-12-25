@@ -1,0 +1,157 @@
+.shopease-payment-options {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.shopease-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.shopease-payment-options .shopease-payment-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  color: #0f172a;
+}
+
+.shopease-payment-options .shopease-payment-option.selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+  box-shadow: 0 0 0 1px #2563eb;
+}
+
+.shopease-payment-options .shopease-payment-option:focus-within {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.shopease-payment-option input[type="radio"] {
+  accent-color: #2563eb;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  padding: 0;
+}
+
+.shopease-payment-option strong, .shopease-payment-option small {
+  display: block;
+}
+
+.shopease-payment-option small {
+  color: #475569;
+  font-weight: 400;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+.shopease-test-label {
+  display: inline-block;
+  margin-top: 9px;
+  font-size: 12px;
+  border-radius: 6px;
+  padding: 5px 8px;
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.shopease-payment-options:disabled {
+  opacity: .65;
+}
+
+.order-status-badge.awaiting-payment, .my-order-status.awaiting-payment {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.shopease-awaiting-panel, .shopease-payment-notice {
+  color: #92400e;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  padding: 16px;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+.shopease-awaiting-panel p {
+  margin-top: 6px;
+}
+
+.shopease-paid-panel {
+  display: grid;
+  gap: 5px;
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  border-radius: 10px;
+  margin-bottom: 22px;
+  padding: 18px;
+}
+
+.shopease-payment-recovery p {
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.shopease-payment-note {
+  display: block;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+
+.shopease-payment-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.shopease-pay-now, .shopease-check-payment {
+  border-radius: 8px;
+  padding: 12px 18px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.shopease-pay-now {
+  background: #f97316;
+  border: 1px solid #f97316;
+  color: #fff;
+}
+
+.shopease-check-payment {
+  background: white;
+  border: 1px solid #2563eb;
+  color: #2563eb;
+}
+
+.shopease-pay-now:disabled, .shopease-check-payment:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .shopease-payment-buttons button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

@@ -1,0 +1,146 @@
+.admin-users-page {
+    padding: 40px 30px;
+    min-width: 0;
+}
+
+.admin-users-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.admin-users-header h1 {
+    font-size: 32px;
+    color: #111827;
+    margin: 0 0 8px;
+}
+
+.admin-users-header p {
+    color: #64748b;
+    margin: 0;
+}
+
+.admin-users-refresh {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.admin-users-refresh:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.admin-users-search {
+    width: 100%;
+    max-width: 450px;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    margin-bottom: 25px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+    outline-color: #2563eb;
+}
+
+.admin-users-table-container {
+    background: white;
+    border-radius: 12px;
+    overflow-x: auto;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.admin-users-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 650px;
+}
+
+.admin-users-table th {
+    background: #eef2f7;
+    color: #475569;
+    padding: 20px;
+    font-size: 14px;
+}
+
+.admin-users-table td {
+    padding: 24px 20px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #111827;
+}
+
+.admin-users-table tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-users-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.admin-user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-user-avatar {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #dbeafe;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.admin-user-role {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-user-role.admin {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.admin-user-role.customer {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.admin-users-count {
+    margin-top: 20px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.admin-users-error {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+    .admin-users-page {
+        padding: 20px 15px;
+    }
+
+    .admin-users-header h1 {
+        font-size: 24px;
+    }
+}
