@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./AdminProducts.css";
 
-const API_URL = "http://localhost:5000/api/admin/products";
+const API_URL = "/api/admin/products";
 
 const emptyForm = {
     name: "",

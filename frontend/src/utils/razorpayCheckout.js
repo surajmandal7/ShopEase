@@ -1,4 +1,4 @@
-const API = "http://localhost:5000/api/payments";
+const API = "/api/payments";
 let scriptPromise;
 const active = new Map();
 

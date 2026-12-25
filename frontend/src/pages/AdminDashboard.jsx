@@ -20,7 +20,7 @@ function AdminDashboard() {
                 setStats(null);
 
                 const response = await fetch(
-                    "http://localhost:5000/api/admin/dashboard",
+                    "/api/admin/dashboard",
                     {
                         credentials: "include",
                         cache: "no-store",

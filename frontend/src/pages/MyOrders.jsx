@@ -34,7 +34,7 @@ function MyOrders() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/orders/${order._id}/cancel`,
+        `/api/orders/${order._id}/cancel`,
         { method: "PATCH", credentials: "include" }
       );
       const data = await response.json();
@@ -66,7 +66,7 @@ function MyOrders() {
       try {
 
         const response = await fetch(
-          "http://localhost:5000/api/orders/my",
+          "/api/orders/my",
           {
             credentials: "include",
             cache: "no-store",

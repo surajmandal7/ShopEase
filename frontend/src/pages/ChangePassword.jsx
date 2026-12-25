@@ -39,7 +39,7 @@ function ChangePassword({ user }) {
 
         try {
             const response = await fetch(
-                "http://localhost:5000/api/auth/change-password",
+                "/api/auth/change-password",
                 {
                     method: "PATCH",
                     credentials: "include",

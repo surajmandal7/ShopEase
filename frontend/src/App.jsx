@@ -30,7 +30,7 @@ useEffect(() => {
   const checkSession = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/profile",
+        "/api/auth/profile",
         {
           credentials: "include",
           cache: "no-store"
@@ -69,7 +69,7 @@ useEffect(() => {
 }, []);
 const handleLogout = async () => {
   const response = await fetch(
-    "http://localhost:5000/api/auth/logout",
+    "/api/auth/logout",
     {
       method: "POST",
       credentials: "include"

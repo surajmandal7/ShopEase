@@ -18,7 +18,7 @@ function AdminUsers() {
 
             try {
                 const response = await fetch(
-                    "http://localhost:5000/api/admin/users",
+                    "/api/admin/users",
                     {
                         credentials: "include",
                         cache: "no-store",

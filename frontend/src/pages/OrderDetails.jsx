@@ -33,7 +33,7 @@ function OrderDetails({ admin = false }) {
     setCancelState({ id, pending: true });
     try {
       const response = await fetch(
-        `http://localhost:5000/api/orders/${id}/cancel`,
+        `/api/orders/${id}/cancel`,
         { method: "PATCH", credentials: "include" }
       );
       const data = await response.json();
@@ -64,8 +64,8 @@ function OrderDetails({ admin = false }) {
 
         const response = await fetch(
           admin
-    ? `http://localhost:5000/api/admin/orders/${id}`
-    : `http://localhost:5000/api/orders/${id}`,
+    ? `/api/admin/orders/${id}`
+    : `/api/orders/${id}`,
           {
             credentials: "include",
             cache: "no-store",

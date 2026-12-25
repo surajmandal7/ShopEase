@@ -17,7 +17,7 @@ const [cartError, setCartError] = useState("");
     setProduct(null);
     setError("");
 
-    fetch(`http://localhost:5000/api/products/${id}`)
+    fetch(`/api/products/${id}`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to load product");
@@ -46,7 +46,7 @@ const [cartError, setCartError] = useState("");
 
   try {
     const response = await fetch(
-      "http://localhost:5000/api/cart/add",
+      "/api/cart/add",
       {
         method: "POST",
 

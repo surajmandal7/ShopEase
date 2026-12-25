@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import "./Profile.css";
 
-const API_URL = "http://localhost:5000/api/auth/profile";
+const API_URL = "/api/auth/profile";
 
 function Profile({ user, onProfileUpdate }) {
     const [profile, setProfile] = useState(null);

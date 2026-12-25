@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import "./AdminOrders.css";
 
-const API_URL = "http://localhost:5000/api/admin/orders";
+const API_URL = "/api/admin/orders";
 
 const statusSteps = [
     "Placed",

@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, Navigate } from "react-router-dom";
 import "./Addresses.css";
 
-const API_URL = "http://localhost:5000/api/addresses";
+const API_URL = "/api/addresses";
 
 const emptyAddress = {
     label: "Home",

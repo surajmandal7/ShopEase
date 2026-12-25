@@ -54,7 +54,7 @@ const [addressLabel, setAddressLabel] = useState("Home");
     async function fetchCart() {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/cart",
+          "/api/cart",
           {
             credentials: "include",
             cache: "no-store",
@@ -102,7 +102,7 @@ useEffect(() => {
         try {
 
             const response = await fetch(
-                "http://localhost:5000/api/addresses",
+                "/api/addresses",
                 {
                     credentials: "include",
                     cache: "no-store",
@@ -228,7 +228,7 @@ async function handleSaveAddress(e) {
     try {
 
         const response = await fetch(
-            "http://localhost:5000/api/addresses",
+            "/api/addresses",
             {
                 method: "POST",
 
@@ -320,7 +320,7 @@ async function handleSaveAddress(e) {
       if (payload.paymentMethod === "RAZORPAY") await loadRazorpayCheckout();
       setAttempt(payload);
       const response = await fetch(
-        "http://localhost:5000/api/orders/place",
+        "/api/orders/place",
         {
           method: "POST",
 
@@ -681,16 +681,28 @@ async function handleSaveAddress(e) {
                   <small>Pay when your order arrives</small>
                 </span>
               </label>
-              <label className={`shopease-payment-option ${paymentMethod === "RAZORPAY" ? "selected" : ""}`}>
-                <input type="radio" name="paymentMethod" value="RAZORPAY"
-                  checked={paymentMethod === "RAZORPAY"}
-                  onChange={() => setPaymentMethod("RAZORPAY")} />
-                <span>
-                  <strong>Online Payment</strong>
-                  <small>UPI, cards and net banking via Razorpay</small>
-                  <span className="shopease-test-label">Test mode — no real money</span>
-                </span>
-              </label>
+              {import.meta.env.VITE_ENABLE_ONLINE_CHECKOUT !== "false" && (
+  <label className={`shopease-payment-option ${
+    paymentMethod === "RAZORPAY" ? "selected" : ""
+  }`}>
+    <input
+      type="radio"
+      name="paymentMethod"
+      value="RAZORPAY"
+      checked={paymentMethod === "RAZORPAY"}
+      onChange={() => setPaymentMethod("RAZORPAY")}
+    />
+
+    <span>
+      <strong>Online Payment</strong>
+      <small>UPI, cards and net banking via Razorpay</small>
+
+      <span className="shopease-test-label">
+        Test mode — no real money
+      </span>
+    </span>
+  </label>
+)}
             </fieldset>
 
           </section>

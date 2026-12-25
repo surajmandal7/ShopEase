@@ -16,7 +16,7 @@ function Cart() {
         async function fetchCart() {
             try {
                 const response = await fetch(
-                    "http://localhost:5000/api/cart",
+                    "/api/cart",
                     {
                         credentials: "include",
                         signal: controller.signal
@@ -88,7 +88,7 @@ function Cart() {
             // Fetch updated cart from MongoDB
 
             const cartResponse = await fetch(
-                "http://localhost:5000/api/cart",
+                "/api/cart",
                 {
                     credentials: "include",
                     cache: "no-store"
@@ -122,7 +122,7 @@ function Cart() {
         if (quantity < 1) return;
 
         modifyCart(
-            "http://localhost:5000/api/cart/update",
+            "/api/cart/update",
             "PATCH",
             {
                 itemId,
@@ -133,7 +133,7 @@ function Cart() {
 
     function removeProduct(itemId) {
         modifyCart(
-            `http://localhost:5000/api/cart/remove/${itemId}`,
+            `/api/cart/remove/${itemId}`,
             "DELETE"
         );
     }

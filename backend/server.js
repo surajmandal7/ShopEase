@@ -1,3 +1,4 @@
+const path = require("path");
 const Address = require("./models/Address");
 const addressRoutes = require("./routes/addressRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
@@ -19,7 +20,10 @@ const app = express();
 
 const PORT = process.env.PORT || 5000;
 
-const FRONTEND_ORIGIN = "http://localhost:5173";
+const FRONTEND_ORIGIN =
+  process.env.FRONTEND_ORIGIN ||
+  process.env.RENDER_EXTERNAL_URL ||
+  "http://localhost:5173";
 
 app.use(cors({
   origin: FRONTEND_ORIGIN,
@@ -48,8 +52,10 @@ const cookieOptions = {
   path: "/"
 };
 
-app.get("/", (req, res) => {
-  res.send("ShopEase backend is running!");
+app.get("/api/health", (req, res) => {
+  res.status(200).json({
+    message: "ShopEase backend is running!"
+  });
 });
 app.get("/api/products", async (req, res) => {
   try {
@@ -1903,6 +1909,37 @@ app.get("/api/admin/users", async (req, res) => {
 
 app.use("/api/addresses", authMiddleware, addressRoutes);
 
+// Handle unknown API routes
+app.use("/api", (req, res) => {
+  res.status(404).json({
+    message: "API route not found"
+  });
+});
+
+// Serve React frontend in production
+if (process.env.NODE_ENV === "production") {
+
+  const frontendPath = path.join(
+    __dirname,
+    "../frontend/dist"
+  );
+
+  app.use(express.static(frontendPath));
+
+  app.use((req, res, next) => {
+
+    if (req.method !== "GET" ||
+        !req.accepts("html")) {
+      return next();
+    }
+
+    res.sendFile(
+      path.join(frontendPath, "index.html")
+    );
+
+  });
+}
+
 mongoose.connect(process.env.MONGO_URI)
   .then(async () => {
     await Cart.init();
@@ -1910,9 +1947,9 @@ mongoose.connect(process.env.MONGO_URI)
     await Address.init();
     console.log("MongoDB connected successfully!");
 
-    app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
-    });
+    app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server running on port ${PORT}`);
+});
   })
   .catch((error) => {
     console.error("MongoDB connection failed:", error.message);

@@ -60,7 +60,7 @@ function Navbar({ user, onLogout }) {
 
             try {
                 const response = await fetch(
-                    "http://localhost:5000/api/cart",
+                    "/api/cart",
                     {
                         credentials: "include",
                         cache: "no-store",

@@ -16,7 +16,7 @@ const selectedCategory = searchParams.get("category") || "";
 const sortBy = searchParams.get("sort") || "";
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/products")
+    fetch("/api/products")
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to fetch products");
