@@ -191,7 +191,7 @@ function clearFilters() {
       {loading && <p>Loading products...</p>}
       {error && <p>{error}</p>}
 
-      <div className="product-grid">
+      <div className="product-grid" >
         {filteredProducts.map((product) => (
           <ProductCard
             key={product._id}
